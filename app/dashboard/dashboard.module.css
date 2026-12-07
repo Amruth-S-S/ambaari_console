@@ -3,6 +3,7 @@
   /* Fixed to the viewport height (not min-height) so the sidebar and navbar
      never scroll away — only .content below scrolls, independently. */
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -27,4 +28,252 @@
   place-items: center;
   color: var(--ink-dim);
   font-family: var(--font-display);
+}
+
+/* =====================================================================
+   Phone layout (≤ 768px) for every dashboard page.
+   The list pages share the same building blocks (tableWrap / tableHead /
+   search / table / field / row3 / modalActions …) but each page has its own
+   CSS module, so these rules match the module class names by their stable
+   "_name__" part — one place instead of eight copies.
+   ===================================================================== */
+@media (max-width: 768px) {
+  .content {
+    padding: 14px 12px calc(28px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ---- List card + toolbar ---- */
+  .content :global([class*="_tableWrap__"]) {
+    border-radius: 14px;
+  }
+  .content :global([class*="_tableHead__"]),
+  .content :global([class*="_head__"]),
+  .content :global([class*="_listHeader__"]) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+  .content :global([class*="_tableHeadLeft__"]) {
+    justify-content: space-between;
+  }
+  .content :global([class*="_tableHeadRight__"]),
+  .content :global([class*="_headRight__"]),
+  .content :global([class*="_listHeaderRight__"]) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .content :global([class*="_search__"]) {
+    flex: 1 1 100%;
+  }
+  .content :global([class*="_search__"]) input {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px; /* < 16px makes iOS zoom the page on focus */
+  }
+  .content :global([class*="_createBtn__"]),
+  .content :global([class*="_tableHeadRight__"] > [class*="_createBtn__"]) {
+    flex: 1 1 100%;
+    min-height: 46px;
+    font-size: 14.5px;
+    order: -1; /* primary action first */
+  }
+  .content :global([class*="_tableHeadRight__"]) > button,
+  .content :global([class*="_tableHeadRight__"]) > div:not([class*="_search__"]) {
+    flex: 1 1 auto;
+  }
+
+  /* ---- Tables → one card per row ----
+     data-label on each cell comes from components/MobileTableLabels.tsx. */
+  .content :global(table[class*="_table__"]) {
+    display: block;
+    width: 100%;
+  }
+  .content :global(table[class*="_table__"] thead) {
+    display: none;
+  }
+  .content :global(table[class*="_table__"] tbody) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+  .content :global(table[class*="_table__"] tr) {
+    display: block;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 4px 14px;
+  }
+  /* Label floats left, value(s) flow on the right — a second line in a
+     cell (flight no., "due by" date) drops neatly under the first. */
+  .content :global(table[class*="_table__"] td) {
+    display: block;
+    overflow: hidden;
+    min-height: 40px;
+    padding: 10px 0 !important;
+    border-bottom: 1px solid var(--border);
+    white-space: normal;
+    text-align: right;
+    word-break: break-word;
+    font-size: 14px;
+    width: auto !important;
+    max-width: none;
+  }
+  .content :global(table[class*="_table__"] td > *) {
+    justify-content: flex-end;
+  }
+  .content :global(table[class*="_table__"] tr td:last-child) {
+    border-bottom: none;
+  }
+  .content :global(table[class*="_table__"] td)::before {
+    content: attr(data-label);
+    float: left;
+    margin-right: 14px;
+    max-width: 44%;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 2px;
+  }
+  /* First column reads as the card title. */
+  .content :global(table[class*="_table__"] td:first-child) {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  /* Unlabelled cells (actions, checkboxes, full-width rows). */
+  .content :global(table[class*="_table__"] td[data-label=""])::before,
+  .content :global(table[class*="_table__"] td:not([data-label]))::before {
+    display: none;
+  }
+  .content :global(table[class*="_table__"] td[colspan]) {
+    text-align: center;
+  }
+  .content :global(table[class*="_table__"] td[data-label=""]:empty) {
+    display: none;
+  }
+  /* Action buttons: bigger tap targets, spread along the card's foot. */
+  .content :global(table[class*="_table__"] [class*="_actions__"]) {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .content :global(table[class*="_table__"] [class*="_iconBtn__"]) {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .content :global(table[class*="_table__"] [class*="_iconBtn__"] svg) {
+    width: 17px;
+    height: 17px;
+  }
+  .content :global([class*="_tableScroll__"]) {
+    overflow: visible;
+  }
+  /* Row checkbox + expand chevron share one compact line at the card top. */
+  .content :global(table[class*="_table__"] td[class*="_checkCell__"]),
+  .content :global(table[class*="_table__"] td[class*="_chevronCell__"]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 0;
+    width: auto !important;
+    padding: 12px 12px 4px 0 !important;
+    border-bottom: none;
+  }
+  .content :global(table[class*="_table__"] td[class*="_checkCell__"] input) {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ---- Pagination / tabs scroll sideways instead of overflowing ---- */
+  .content :global([class*="_typeTabs__"]) {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+  .content :global([class*="_pagination__"]) {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+/* =====================================================================
+   Desktop (≥ 769px) list pages: the list card fits the screen and the table
+   scrolls inside it, so the horizontal scrollbar is always visible at the
+   bottom of the screen (no scrolling to the end of the list to reach it),
+   and the column headings stay pinned while scrolling down.
+   ===================================================================== */
+@media (min-width: 769px) {
+  .content:has(> [class*="_tableWrap__"]) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .content:has(> [class*="_tableWrap__"]) > * {
+    flex-shrink: 0;
+  }
+  /* Shrinks to the space left (never grows past its rows); the table area
+     inside takes whatever the toolbar/tabs/pagination leave over. */
+  .content > :global([class*="_tableWrap__"]) {
+    flex: 0 1 auto;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+  }
+  .content > :global([class*="_tableWrap__"]) > * {
+    flex-shrink: 0;
+  }
+  .content > :global([class*="_tableWrap__"]) > [class*="_tableScroll__"] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-faint) transparent;
+  }
+  /* Every other table (Overview panels, DMC / Travel List groups, Roles…):
+     capped height so its sideways scrollbar is always in view. The main
+     list tables above override this to fill the screen instead. */
+  .content :global([class*="_tableScroll__"]) {
+    max-height: min(62vh, 560px);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-faint) transparent;
+  }
+  .content > :global([class*="_tableWrap__"]) > [class*="_tableScroll__"] {
+    max-height: none;
+  }
+  /* Travel List group tables sit on the lighter surface. */
+  .content :global([class*="_tableScroll__"] > table[class*="travel-list_miniTable"] thead th) {
+    background: var(--surface-2);
+  }
+  .content :global([class*="_tableScroll__"] > table thead th) {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--surface);
+    box-shadow: inset 0 -1px 0 var(--border);
+  }
+  .content :global([class*="_tableScroll__"])::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .content :global([class*="_tableScroll__"])::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 999px;
+    border: 2px solid var(--surface);
+  }
+  .content :global([class*="_tableScroll__"]):hover::-webkit-scrollbar-thumb {
+    background: var(--ink-faint);
+  }
+  .content :global([class*="_tableScroll__"])::-webkit-scrollbar-track {
+    background: transparent;
+  }
 }

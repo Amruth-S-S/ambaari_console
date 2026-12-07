@@ -425,3 +425,33 @@
   background: var(--accent);
   color: var(--accent-ink);
 }
+
+/* Phones */
+@media (max-width: 768px) {
+  .hero {
+    padding: 20px 18px;
+    border-radius: 14px;
+  }
+  .hero h1 {
+    font-size: 23px;
+  }
+  .hero .glow {
+    width: 200px;
+    height: 200px;
+  }
+  .offerStats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .offerControls {
+    flex-wrap: wrap;
+  }
+  .offerSelect {
+    max-width: 100%;
+    width: 100%;
+    font-size: 16px;
+  }
+  .panel {
+    border-radius: 12px;
+  }
+}

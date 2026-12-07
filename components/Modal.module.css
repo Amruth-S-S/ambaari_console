@@ -82,3 +82,133 @@
     transform: translateY(0) scale(1);
   }
 }
+
+/* =====================================================================
+   Phones (≤ 768px): the modal becomes a bottom sheet — full width, slides
+   up, header pinned at the top and the form's Save/Cancel row pinned at the
+   bottom so long forms (bookings, vouchers) never hide their buttons.
+   Form rules match each page module's field/row classes by their stable
+   "_name__" part.
+   ===================================================================== */
+@media (max-width: 768px) {
+  .overlay {
+    place-items: end stretch;
+    padding: 0;
+    padding-top: max(24px, env(safe-area-inset-top));
+  }
+  .modal {
+    max-width: 100% !important;
+    max-height: 94vh;
+    max-height: 94dvh;
+    border-radius: 20px 20px 0 0;
+    border-bottom: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: sheetUp 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .header {
+    position: relative;
+    flex-shrink: 0;
+    padding: 20px 16px 14px;
+  }
+  /* Grab handle */
+  .header::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 38px;
+    height: 4px;
+    margin-left: -19px;
+    border-radius: 999px;
+    background: var(--border);
+  }
+  .header h3 {
+    font-size: 17px;
+    padding-right: 8px;
+  }
+  .close {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
+  .body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 16px 0;
+  }
+
+  /* ---- Form fields: one per line, phone-sized ---- */
+  .body :global([class*="_row3__"]),
+  .body :global([class*="_row__"]),
+  .body :global([class*="_formRow__"]),
+  .body :global([class*="_offerRow__"]) {
+    flex-direction: column;
+    gap: 0;
+  }
+  .body :global([class*="_row3__"] > *),
+  .body :global([class*="_row__"] > *),
+  .body :global([class*="_offerRow__"] > *) {
+    min-width: 0 !important;
+    width: 100%;
+  }
+  .body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+  .body select,
+  .body textarea {
+    font-size: 16px; /* stops iOS zooming into the field */
+    min-height: 46px;
+  }
+  .body textarea {
+    min-height: 80px;
+  }
+  .body input[type="date"],
+  .body input[type="datetime-local"],
+  .body input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: left;
+  }
+  .body :global([class*="_field__"] label) {
+    font-size: 13px;
+  }
+
+  /* ---- Pinned action bar ---- */
+  .body :global([class*="_modalActions__"]),
+  .body :global([class*="_npActions__"]) {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 20px -16px 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+  }
+  .body :global([class*="_modalActions__"] > button),
+  .body :global([class*="_npActions__"] > button) {
+    flex: 1;
+    min-height: 48px;
+    font-size: 15px;
+  }
+  /* Content that has no action bar still clears the home indicator. */
+  .body::after {
+    content: "";
+    display: block;
+    height: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

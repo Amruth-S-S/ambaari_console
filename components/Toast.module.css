@@ -118,3 +118,18 @@
     transform: translateY(0);
   }
 }
+
+/* Phones: centred under the app bar, full width. */
+@media (max-width: 768px) {
+  .wrap {
+    top: calc(68px + env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: center;
+  }
+  .toast {
+    max-width: 100%;
+    width: 100%;
+  }
+}

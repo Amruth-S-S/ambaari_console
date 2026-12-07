@@ -210,3 +210,16 @@
 .groupBody {
   padding: 0 24px 16px;
 }
+
+/* Scroll box around a group's table (sticky headings + max height come from
+   the shared desktop rules in dashboard.module.css). */
+.tableScroll {
+  margin: 0 24px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.tableScroll .miniTable {
+  width: 100%;
+  margin: 0;
+}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { canUseMenu } from "@/lib/menus";
+import { useMobileNav } from "@/components/MobileNav";
 import { AMBAARI_LOGO_BASE64 } from "@/lib/ambaariLogo";
 import styles from "./Sidebar.module.css";
 
@@ -167,6 +168,7 @@ export default function Sidebar() {
   const pathname = usePathname();
   const isAdmin = user?.role === "admin";
   const [collapsed, setCollapsed] = useState(false);
+  const mobileNav = useMobileNav();
 
   // Read the saved preference after mount only — keeps server and first
   // client render identical (always expanded) so hydration never mismatches.
@@ -193,16 +195,17 @@ export default function Sidebar() {
   });
 
   return (
-    <nav className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""}`}>
+    <>
+    {/* Phone drawer backdrop — hidden by CSS on wider screens. */}
+    <div
+      className={`${styles.backdrop} ${mobileNav.open ? styles.backdropOpen : ""}`}
+      onClick={() => mobileNav.setOpen(false)}
+      aria-hidden="true"
+    />
+    <nav className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""} ${mobileNav.open ? styles.mobileOpen : ""}`}>
       <div className={styles.markRow}>
-        {!collapsed && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={AMBAARI_LOGO_BASE64}
-            alt="Ambaari Tours and Travels"
-            className={styles.logo}
-          />
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={AMBAARI_LOGO_BASE64} alt="Ambaari Tours and Travels" className={styles.logo} />
         <button
           type="button"
           className={styles.collapseBtn}
@@ -211,6 +214,16 @@ export default function Sidebar() {
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           <span className={collapsed ? styles.chevronFlipped : undefined}>{ChevronIcon}</span>
+        </button>
+        <button
+          type="button"
+          className={styles.drawerClose}
+          onClick={() => mobileNav.setOpen(false)}
+          aria-label="Close menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
+          </svg>
         </button>
       </div>
 
@@ -237,9 +250,10 @@ export default function Sidebar() {
       </div>
 
       <div className={styles.badge}>
-        Signed in ass
+        Signed in as
         <strong>{user?.role}</strong>
       </div>
     </nav>
+    </>
   );
 }

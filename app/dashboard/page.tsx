@@ -604,6 +604,7 @@ export default function OverviewPage() {
                     ₹ {myBookingStats.domesticAmount.toLocaleString("en-IN")}
                   </span>
                 </div>
+                <div className={styles.tableScroll}>
                 <table className={styles.miniTable}>
                   <thead>
                     <tr>
@@ -620,6 +621,7 @@ export default function OverviewPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </section>
             )}
 
@@ -631,6 +633,7 @@ export default function OverviewPage() {
                     ₹ {myBookingStats.internationalAmount.toLocaleString("en-IN")}
                   </span>
                 </div>
+                <div className={styles.tableScroll}>
                 <table className={styles.miniTable}>
                   <thead>
                     <tr>
@@ -647,6 +650,7 @@ export default function OverviewPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </section>
             )}
 
@@ -1031,6 +1035,7 @@ export default function OverviewPage() {
               ) : recentBookings.length === 0 ? (
                 <div className={styles.loading}>No bookings yet.</div>
               ) : (
+                <div className={styles.tableScroll}>
                 <table className={styles.miniTable}>
                   <thead>
                     <tr>
@@ -1051,6 +1056,7 @@ export default function OverviewPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </section>
           </>

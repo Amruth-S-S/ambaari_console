@@ -1,10 +1,19 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
   title: "Console",
   description: "Admin & user dashboard",
+};
+
+// Phone-friendly: device width, content under the notch handled with
+// env(safe-area-inset-*) in the CSS, and the browser bar matches the app.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#171d2b",
 };
 
 export default function RootLayout({

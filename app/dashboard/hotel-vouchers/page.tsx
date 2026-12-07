@@ -13,6 +13,8 @@ import RefreshButton from "@/components/RefreshButton";
 import CsvTools from "@/components/CsvTools";
 import { VOUCHER_CSV } from "@/lib/csvTemplates";
 import PassportScan from "@/components/PassportScan";
+import VoucherExcelImport from "@/components/VoucherExcelImport";
+import type { VoucherExcelResult } from "@/lib/voucherExcel";
 import AutoGrowInput from "@/components/AutoGrowInput";
 import type { PassportDetails } from "@/lib/passport";
 import Toast, { ToastState } from "@/components/Toast";
@@ -237,6 +239,17 @@ export default function HotelVouchersPage() {
       ...(name ? { name } : {}),
       ...(d.passportNo ? { passportNo: d.passportNo } : {}),
     });
+  }
+
+  // Fills the form from an uploaded sheet. Only values found in the sheet
+  // overwrite; guests/hotels lists are replaced when the sheet has any.
+  function applyExcel(r: VoucherExcelResult) {
+    setForm((f) => ({
+      ...f,
+      ...r.fields,
+      guests: r.guests.length ? r.guests : f.guests,
+      hotels: r.hotels.length ? r.hotels : f.hotels,
+    }));
   }
 
   function updateHotel(i: number, patch: Partial<VoucherHotel>) {
@@ -483,6 +496,7 @@ export default function HotelVouchersPage() {
         </div>
 
         <div className={styles.sectionLabel}>Customer&apos;s details / PP No.</div>
+        <VoucherExcelImport onImported={applyExcel} />
         {form.guests.map((g, i) => (
           <div key={i} className={styles.voucherHotel}>
             <div className={styles.voucherHotelHead}>

@@ -157,26 +157,101 @@
   justify-content: center;
 }
 
-/* ---------- Narrow screens: same compact look, forced regardless of the
-   manual toggle — there's no room for the expanded layout either way. ---------- */
+/* Drawer-only pieces — hidden on wider screens. */
+.backdrop,
+.drawerClose {
+  display: none;
+}
 
-@media (max-width: 720px) {
-  .sidebar {
-    width: 68px;
-    padding: 22px 10px;
+/* ---------- Phones / small tablets: the sidebar becomes an off-canvas
+   drawer opened from the ☰ button in <Navbar>. Always shown expanded here,
+   whatever the desktop collapse toggle says. ---------- */
+
+@media (max-width: 768px) {
+  .sidebar,
+  .sidebar.collapsed {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 150;
+    width: min(296px, 86vw);
+    height: 100vh;
+    height: 100dvh;
+    padding: max(18px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+    transform: translateX(-104%);
+    transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+    box-shadow: none;
   }
-  .logo {
+  .sidebar.mobileOpen {
+    transform: translateX(0);
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    background: rgba(8, 10, 16, 0.6);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .backdropOpen {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .collapseBtn {
     display: none;
   }
-  .markRow {
-    justify-content: center;
+  .drawerClose {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--ink-dim);
   }
-  .group,
-  .item span,
-  .badge {
+  .drawerClose svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .sidebar .markRow,
+  .sidebar.collapsed .markRow {
+    justify-content: space-between;
+    padding: 2px 4px 14px;
+  }
+  .sidebar.collapsed .logo {
+    display: block;
+  }
+  .sidebar .group,
+  .sidebar.collapsed .group {
+    display: block;
+  }
+  .sidebar .item,
+  .sidebar.collapsed .item {
+    justify-content: flex-start;
+    padding: 13px 14px;
+    font-size: 15px;
+    min-height: 48px;
+  }
+  .sidebar.collapsed .item span {
+    display: inline;
+  }
+  .sidebar .badge,
+  .sidebar.collapsed .badge {
+    display: block;
+  }
+}
+
+/* Logo is always rendered (the phone drawer needs it); hidden in the
+   collapsed desktop rail. */
+@media (min-width: 769px) {
+  .sidebar.collapsed .logo {
     display: none;
-  }
-  .item {
-    justify-content: center;
   }
 }

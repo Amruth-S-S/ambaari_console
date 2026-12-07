@@ -193,6 +193,7 @@ export default function RolesPage() {
               {search ? "No roles match your search." : "No roles yet."}
             </div>
           ) : (
+            <div className={styles.tableScroll}>
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -233,6 +234,7 @@ export default function RolesPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
       </div>

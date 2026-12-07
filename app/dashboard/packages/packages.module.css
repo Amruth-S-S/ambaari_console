@@ -810,3 +810,90 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* ---------- Phones: let the builder flow as one page scroll instead of two
+   side-by-side scroll panes, and stack the list toolbar. ---------- */
+@media (max-width: 768px) {
+  .page {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .listHeader,
+  .builderBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .page .listHeaderRight {
+    flex-wrap: wrap;
+  }
+  .page .listHeaderRight .search {
+    flex: 1 1 100%;
+    padding: 0;
+    min-height: 0;
+  }
+  .search input {
+    width: 100%;
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .typeTabs {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .typeTab {
+    flex: 1;
+    white-space: nowrap;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .builderWrap,
+  .container {
+    height: auto;
+  }
+  .container {
+    gap: 16px;
+  }
+  .formPanel,
+  .previewPanel {
+    overflow: visible;
+    min-height: auto;
+  }
+  .formRow {
+    flex-direction: column;
+    gap: 0;
+  }
+  .formRow .formGroup {
+    min-width: 0;
+  }
+  .formGroup input,
+  .formGroup select,
+  .formGroup textarea {
+    font-size: 16px;
+  }
+  .previewBox {
+    min-height: 0;
+    overflow-x: auto;
+  }
+}
+@media (max-width: 768px) {
+  .listHeader .count {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 768px) {
+  /* The A4 itinerary preview is ~1100px wide; keep the builder at screen
+     width and let only the preview box scroll sideways. */
+  .builderWrap,
+  .container,
+  .formPanel,
+  .previewPanel {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .previewBox {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

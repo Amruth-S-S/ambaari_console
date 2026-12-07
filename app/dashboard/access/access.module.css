@@ -232,3 +232,13 @@
   border-color: var(--accent);
   background: var(--accent-soft);
 }
+
+/* Phones */
+@media (max-width: 768px) {
+  .menuGrid {
+    grid-template-columns: 1fr;
+  }
+  .permRow {
+    flex-wrap: wrap;
+  }
+}

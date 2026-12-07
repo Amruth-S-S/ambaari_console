@@ -155,6 +155,7 @@ export default function TravelListPage() {
           </span>
         </button>
         {open && (
+          <div className={styles.tableScroll}>
           <table className={styles.miniTable}>
             <thead>
               <tr>
@@ -179,6 +180,7 @@ export default function TravelListPage() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
     );

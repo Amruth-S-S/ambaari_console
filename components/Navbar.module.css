@@ -77,8 +77,85 @@
   border-color: var(--ink-faint);
 }
 
-@media (max-width: 560px) {
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.menuBtn,
+.logoutIcon {
+  display: none;
+}
+
+/* ---------- Phones: compact app bar — ☰ · title · avatar · log-out icon ---------- */
+@media (max-width: 768px) {
+  .bar {
+    height: auto;
+    min-height: 58px;
+    padding: env(safe-area-inset-top) 12px 0;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    gap: 10px;
+    position: relative;
+    z-index: 20;
+  }
+  .menuBtn {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    margin-left: -4px;
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    color: var(--ink);
+  }
+  .menuBtn:active {
+    background: var(--surface-2);
+  }
+  .menuBtn svg {
+    width: 22px;
+    height: 22px;
+  }
+  .title {
+    font-size: 17px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .user {
+    padding: 0;
+  }
   .meta {
+    display: none;
+  }
+  .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 13px;
+  }
+  .logout {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+  }
+  .logoutIcon {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  .logoutText {
     display: none;
   }
 }

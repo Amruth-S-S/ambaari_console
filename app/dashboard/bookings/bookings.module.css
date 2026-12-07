@@ -825,3 +825,17 @@
   white-space: pre-line;
   word-break: break-word;
 }
+
+/* Phones — booking form extras */
+@media (max-width: 768px) {
+  .docGrid {
+    grid-template-columns: 1fr;
+  }
+  .paymentRow {
+    flex-wrap: wrap;
+  }
+  .qrBox img {
+    width: 160px;
+    height: 160px;
+  }
+}

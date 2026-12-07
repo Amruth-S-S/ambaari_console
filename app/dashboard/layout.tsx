@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import Sidebar from "@/components/Sidebar";
+import { MobileNavProvider } from "@/components/MobileNav";
+import MobileTableLabels from "@/components/MobileTableLabels";
 import styles from "./dashboard.module.css";
 
 export default function DashboardLayout({
@@ -23,9 +25,12 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className={styles.shell}>
-      <Sidebar />
-      <div className={styles.main}>{children}</div>
-    </div>
+    <MobileNavProvider>
+      <MobileTableLabels />
+      <div className={styles.shell}>
+        <Sidebar />
+        <div className={styles.main}>{children}</div>
+      </div>
+    </MobileNavProvider>
   );
 }
