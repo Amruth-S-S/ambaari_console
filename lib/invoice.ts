@@ -265,6 +265,7 @@ const DOMESTIC_TERMS: TermsSection[] = [
     title: "Cancellation & Refund Policy",
     blocks: [
       { p: "All cancellations must be made in writing." },
+      { p: "The advance amount paid at the time of booking is non-refundable." },
       {
         list: [
           "Cancellations made 30+ days before departure: refund of the advance minus a 10% processing fee",
@@ -329,6 +330,7 @@ const INTERNATIONAL_TERMS: TermsSection[] = [
     title: "Cancellation & Refund Policy",
     blocks: [
       { p: "All cancellations must be made in writing." },
+      { p: "The advance amount paid at the time of booking is non-refundable." },
       {
         list: [
           "Cancellations made 30+ days before departure: refund of the advance minus a 10% processing fee",
